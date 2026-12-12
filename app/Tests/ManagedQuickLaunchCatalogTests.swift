@@ -29,20 +29,27 @@ enum ManagedQuickLaunchCatalogTests {
             precondition(recommendation?.provider == provider)
             precondition(valid.models(provider: provider).contains(recommendation!.model))
         }
-        precondition(valid.models(provider: .cursor) == ["composer-2.5"], "provider model choices must not require an unrelated role to be installed")
+        precondition(valid.models(provider: .cursor) == ["composer-2.5", "composer-2.5-fast", "grok-4.7-high", "grok-4.7-xhigh"], "provider model choices must not require an unrelated role to be installed")
         precondition(valid.recommendation(provider: .cursor, agentType: "implementer", complexity: .standard) == nil)
         precondition(valid.recommendation(provider: .codex, agentType: "not-installed", complexity: .standard) == nil)
         precondition(valid.recommendation(provider: nil, agentType: "planner", complexity: .complex)?.provider == .claude)
 
         precondition(valid.models(provider: .gemini).contains("gemini-3.1-pro-preview"))
+        precondition(valid.models(provider: .gemini).contains("gemini-3.5-flash"))
+        precondition(valid.models(provider: .gemini).contains("gemini-3.8-flash"))
         precondition(!valid.models(provider: .codex).contains("gemini-2.5-flash"))
         precondition(valid.recommendation(provider: .gemini, agentType: "planner", complexity: .complex)?.model == "gemini-2.5-pro")
-        precondition(valid.models(provider: .codex).contains("gpt-6-astra"))
-        precondition(!valid.models(provider: .claude).contains("gpt-6-astra"))
-        precondition(valid.models(provider: .claude).contains("claude-fable-5-1"))
-        precondition(!valid.models(provider: .codex).contains("claude-fable-5-1"))
-        precondition(valid.recommendation(provider: .codex, agentType: "implementer", complexity: .standard)?.model == "gpt-5.6-terra",
+        precondition(valid.models(provider: .codex).contains("gpt-6.3-astra"))
+        precondition(valid.models(provider: .codex).contains("gpt-6.2-astra"))
+        precondition(!valid.models(provider: .claude).contains("gpt-6.3-astra"))
+        precondition(valid.models(provider: .claude).contains("claude-fable-5-2"))
+        precondition(!valid.models(provider: .codex).contains("claude-fable-5-2"))
+        precondition(valid.recommendation(provider: .codex, agentType: "implementer", complexity: .standard)?.model == "gpt-6.1-terra",
                      "additional choices must not change recommendations")
+        precondition(valid.recommendation(provider: .codex, agentType: "implementer", complexity: .complex)?.model == "gpt-6.2-sol")
+        precondition(valid.recommendation(provider: .claude, agentType: "planner", complexity: .complex)?.model == "claude-opus-5-5")
+        precondition(valid.recommendation(provider: .claude, agentType: "implementer", complexity: .standard)?.model == "claude-sonnet-5-5")
+        precondition(valid.recommendation(provider: .claude, agentType: "implementer", complexity: .simple)?.model == "claude-haiku-5-5")
 
         let override = """
         [catalog]
@@ -64,9 +71,9 @@ enum ManagedQuickLaunchCatalogTests {
         precondition(overlaid.recommendation(provider: .claude, agentType: "implementer", complexity: .standard)?.model == "claude-custom-tier")
         precondition(overlaid.recommendation(provider: nil, agentType: "implementer", complexity: .standard)?.model == "claude-custom-tier")
         precondition(overlaid.models(provider: .claude).contains("claude-custom-tier"))
-        precondition(overlaid.models(provider: .claude).contains("claude-fable-5-1"),
+        precondition(overlaid.models(provider: .claude).contains("claude-fable-5-2"),
                      "existing user overrides must retain additional bundled choices")
-        let duplicateChoice = override + "\n[[model]]\nprovider = \"codex\"\nmodel = \"gpt-6-astra\"\n[[model]]\nprovider = \"codex\"\nmodel = \"gpt-6-astra\"\n"
+        let duplicateChoice = override + "\n[[model]]\nprovider = \"codex\"\nmodel = \"gpt-6.3-astra\"\n[[model]]\nprovider = \"codex\"\nmodel = \"gpt-6.3-astra\"\n"
         try duplicateChoice.write(to: overrideURL, atomically: true, encoding: .utf8)
         precondition(!ManagedQuickLaunchCatalog.load(configRoot: root, bundledCatalogURL: bundledCatalog).issues.isEmpty)
         try "broken toml".write(to: overrideURL, atomically: true, encoding: .utf8)
@@ -131,7 +138,7 @@ enum ManagedQuickLaunchCatalogTests {
 
         precondition(fresh.issues.isEmpty, "Missing optional agents are normal on a fresh install")
         var directDraft = ManagedQuickLaunchDraft(task: "Fix the launch button", cwd: temporary.path,
-                                                  provider: .codex, model: "gpt-5.6-terra")
+                                                  provider: .codex, model: "gpt-6.1-terra")
         for provider in ManagedQuickLaunchProvider.allCases {
             directDraft.provider = provider
             directDraft.model = fresh.models(provider: provider).first!
@@ -157,7 +164,7 @@ enum ManagedQuickLaunchCatalogTests {
         precondition(gatewayRequest.task == directDraft.task)
         directDraft.customLauncher = nil
         directDraft.provider = .codex
-        directDraft.model = "gpt-5.6-terra"
+        directDraft.model = "gpt-6.1-terra"
         directDraft.agentType = "implementer"
         guard case .success(let personaRequest) = valid.request(from: directDraft) else {
             fatalError("Installed personas remain optional launch choices")
@@ -172,7 +179,7 @@ enum ManagedQuickLaunchCatalogTests {
         directDraft.model = ""
         guard case .failure(let missingModel) = fresh.request(from: directDraft) else { fatalError("An explicit model is required") }
         precondition(missingModel.issues.contains { $0.field == .model })
-        directDraft.model = "gpt-5.6-terra"
+        directDraft.model = "gpt-6.1-terra"
         directDraft.task = ""
         guard case .failure(let missingTask) = fresh.request(from: directDraft) else { fatalError("An empty task is invalid") }
         precondition(missingTask.issues.contains { $0.field == .task })

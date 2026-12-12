@@ -5,7 +5,7 @@ description = "Medium-complexity correctness and regression review of a bounded 
 
 [provider]
 prefer = ["codex"]
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 requires = ["channels"]
 
 [persona]

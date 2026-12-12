@@ -8,13 +8,13 @@ enum ManagedQuickLaunchModelTests {
         draft.cwd = "/tmp"
         draft.agentType = "implementer"
         draft.provider = .codex
-        draft.model = "gpt-5.6-sol"
+        draft.model = "gpt-6.2-sol"
         draft.title = "Fix typo"
         draft.taskID = "fix-typo-001"
 
         precondition(ManagedQuickLaunchRules.inferredComplexity(for: draft.task) == .simple)
         precondition(ManagedQuickLaunchRules.validate(draft, directoryExists: { $0 == "/tmp" }).isEmpty)
-        precondition(ManagedQuickLaunchRules.recommendation(for: draft).model == "gpt-5.6-terra")
+        precondition(ManagedQuickLaunchRules.recommendation(for: draft).model == "gpt-6.1-terra")
 
         draft.task = "Architect an end to end security migration across multiple modules"
         draft.provider = nil
@@ -22,16 +22,16 @@ enum ManagedQuickLaunchModelTests {
         precondition(complex.complexity == .complex)
         precondition(complex.agentType == "planner")
         precondition(complex.provider == .claude)
-        precondition(complex.model == "claude-opus-5")
+        precondition(complex.model == "claude-opus-5-5")
         draft.provider = .codex
         draft.task = "Fix a one-line typo"
 
         guard case .success(let request) = ManagedQuickLaunchRules.request(
             from: draft, directoryExists: { $0 == "/tmp" }
         ) else { fatalError("valid draft should produce a typed request") }
-        precondition(request.model == "gpt-5.6-sol")
+        precondition(request.model == "gpt-6.2-sol")
         precondition(request.complexity == .simple)
-        precondition(request.daemonPayload["model"] as? String == "gpt-5.6-sol")
+        precondition(request.daemonPayload["model"] as? String == "gpt-6.2-sol")
         precondition(request.daemonPayload["agent_type"] as? String == "implementer")
         precondition(request.daemonPayload["role"] as? String == "worker")
 
@@ -81,7 +81,7 @@ enum ManagedQuickLaunchModelTests {
         ) else { fatalError("blank selections should resolve before launch") }
         precondition(automaticRequest.agentType == "implementer")
         precondition(automaticRequest.provider == .codex)
-        precondition(automaticRequest.model == "gpt-5.6-terra")
+        precondition(automaticRequest.model == "gpt-6.1-terra")
 
         automatic.task = "Run tests and UI smoke verification in Xcode"
         guard case .success(let cursorRequest) = ManagedQuickLaunchRules.request(
@@ -96,7 +96,7 @@ enum ManagedQuickLaunchModelTests {
             from: automatic, directoryExists: { $0 == "/tmp" }
         ) else { fatalError("planning task should resolve") }
         precondition(claudeRequest.provider == .claude)
-        precondition(claudeRequest.model == "claude-opus-5")
+        precondition(claudeRequest.model == "claude-opus-5-5")
         precondition(claudeRequest.agentType == "codebase-scout")
 
         // Explicit provider selection must survive task routing and review.
@@ -117,7 +117,7 @@ enum ManagedQuickLaunchModelTests {
         guard case .success(let partial) = ManagedQuickLaunchRules.request(
             from: automatic, directoryExists: { _ in true }
         ) else { fatalError("explicit role with automatic model should resolve") }
-        precondition(partial.model == "claude-sonnet-5")
+        precondition(partial.model == "claude-sonnet-5-5")
         precondition(partial.provider == .claude)
         automatic.agentType = ""
         automatic.model = " claude-custom-model "
@@ -126,7 +126,7 @@ enum ManagedQuickLaunchModelTests {
         ) else { fatalError("custom model with automatic role should resolve") }
         precondition(custom.model == "claude-custom-model")
         precondition(custom.agentType == "implementer")
-        automatic.model = "gpt-5.6-sol"
+        automatic.model = "gpt-6.2-sol"
         guard case .failure(let mismatch) = ManagedQuickLaunchRules.request(
             from: automatic, directoryExists: { _ in true }
         ) else { fatalError("Claude must not launch a stale Codex model") }
@@ -140,7 +140,7 @@ enum ManagedQuickLaunchModelTests {
         let automaticModel = ManagedQuickLaunchRules.validate(draft, directoryExists: { _ in true })
         precondition(automaticModel.contains { $0.field == .model }, "automatic models must fail before launch")
 
-        draft.model = "gpt-5.6-sol"
+        draft.model = "gpt-6.2-sol"
         draft.agentType = "default"
         let defaultAgent = ManagedQuickLaunchRules.validate(draft, directoryExists: { _ in true })
         precondition(defaultAgent.contains { $0.field == .agentType }, "default agent types must fail before launch")
@@ -172,10 +172,10 @@ enum ManagedQuickLaunchModelTests {
             fatalError("automatic fields should resolve when saving a preset")
         }
         precondition(claudePreset.provider == .claude)
-        precondition(claudePreset.model == "claude-sonnet-5")
+        precondition(claudePreset.model == "claude-sonnet-5-5")
         loaded.apply(claudePreset)
         precondition(loaded.provider == .claude)
-        precondition(loaded.model == "claude-sonnet-5")
+        precondition(loaded.model == "claude-sonnet-5-5")
 
         let raw = defaults.data(forKey: ManagedQuickLaunchPresetStore.defaultsKey)!
         let persisted = String(decoding: raw, as: UTF8.self)
@@ -203,7 +203,7 @@ enum ManagedQuickLaunchModelTests {
             from: gatewayDraft, directoryExists: { _ in true }, launcherExists: { _ in true }
         ) else { fatalError("Custom launchers must not infer a Claude model") }
         precondition(missingModel.issues.contains { $0.field == .model })
-        gatewayDraft.model = "gpt-6-astra"
+        gatewayDraft.model = "gpt-6.3-astra"
         precondition(ManagedQuickLaunchRules.validate(gatewayDraft, directoryExists: { _ in true }, launcherExists: { _ in true }).allSatisfy { $0.field != .model })
         gatewayDraft.provider = .codex
         precondition(ManagedQuickLaunchRules.validate(gatewayDraft, directoryExists: { _ in true }, launcherExists: { _ in true }).contains { $0.field == .customLauncher })
@@ -218,7 +218,7 @@ enum ManagedQuickLaunchModelTests {
         precondition(geminiRequest.daemonPayload["provider"] as? String == "gemini")
         gemini.complexity = .complex
         precondition(ManagedQuickLaunchRules.recommendation(for: gemini).model == "gemini-2.5-pro")
-        for foreignModel in ["gpt-6-astra", "claude-fable-5-1", "composer-2.5"] {
+        for foreignModel in ["gpt-6.3-astra", "claude-fable-5-2", "composer-2.5", "grok-4.7-high"] {
             gemini.model = foreignModel
             guard case .failure(let issue) = ManagedQuickLaunchRules.request(from: gemini, directoryExists: { _ in true }) else { fatalError("Provider mismatch accepted") }
             precondition(issue.issues.contains { $0.field == .model })

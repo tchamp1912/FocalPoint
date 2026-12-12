@@ -265,7 +265,9 @@ clipboard copying; see [the terminal guide](../orchestrator/README.md).
 
 The shared model catalog can also list `[[model]]` entries with `provider` and
 `model` for explicit dropdown choices without changing task recommendations.
-These include `claude-fable-5-1` for Claude and `gpt-6-astra` for Codex.
+These include `claude-fable-5-2` for Claude, `gpt-6.3-astra` and
+`gpt-6.2-astra` for Codex, and `grok-4.7-high` / `grok-4.7-xhigh` /
+`composer-2.5-fast` for Cursor.
 
 Use **Saved folders** beside Project to reopen recent folders or pinned
 favorites. The star beside the path pins or unpins the current folder. Browsing
@@ -282,9 +284,10 @@ or `--resume` during recovery) and must forward them to your configured CLI.
 ## Gemini CLI
 
 Select **Gemini CLI** in Launch Agent. The catalog offers stable Gemini 2.5
-Flash/Pro and explicit Gemini 3 Flash / 3.1 Pro preview choices, plus custom
-model IDs. Preview availability depends on your Gemini account. Existing agent
-personas, saved folders, terminal colors, scrollback, and copying also apply.
+Flash/Pro and explicit Gemini 3.5/3.8 Flash and 3 Flash / 3.1 Pro preview
+choices, plus custom model IDs. Preview availability depends on your Gemini
+account. Existing agent personas, saved folders, terminal colors, scrollback,
+and copying also apply.
 
 Install and authenticate Gemini CLI separately, then run the FocalPoint installer
 to merge its lifecycle hooks into `~/.gemini/settings.json`. FocalPoint launches

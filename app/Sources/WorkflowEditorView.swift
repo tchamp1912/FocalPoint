@@ -808,7 +808,7 @@ private struct AgentTypeEditorView: View {
                 .disabled(type.prefer.count >= WorkflowEditorModel.knownProviders.count)
             }
             LabeledField("Model (optional — provider default when empty)") {
-                TextField("gpt-5.6-sol", text: $type.model)
+                TextField("gpt-6.2-sol", text: $type.model)
                     .textFieldStyle(.roundedBorder)
             }
             LabeledField("Requires (checkable capabilities; 'channels' excludes Cursor attachable mode)") {

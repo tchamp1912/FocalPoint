@@ -265,9 +265,25 @@ else
 fi
 
 # Exact-key user override for the bundled model catalog. Existing local pins
-# are never replaced by an installer upgrade.
+# are never replaced by an installer upgrade; unmodified copies of previously
+# shipped bundled catalogs are refreshed so new models appear automatically.
 if [ -f "$CONFIG_DIR/model-catalog.toml" ]; then
-  ok "$CONFIG_DIR/model-catalog.toml already present — left untouched"
+  if cmp -s "$SCRIPT_DIR/packages/model-catalog.toml" "$CONFIG_DIR/model-catalog.toml"; then
+    ok "$CONFIG_DIR/model-catalog.toml already current — left untouched"
+  else
+    CATALOG_SHA="$(shasum -a 256 "$CONFIG_DIR/model-catalog.toml" | awk '{print $1}')"
+    case "$CATALOG_SHA" in
+      e89fd38be8f9f100df457004ebe0f6d0f928d7cd10649074be49aa954f40f4b6|\
+      d30d00b27df143b90aa193ba7fb24cccf259d8b48ebc17284a9a07a3c55d2e0e|\
+      cee82f905cb639d3f9b90b1623ab8efef2a15fc095ad91e94bbce382f5a52fad)
+        cp "$SCRIPT_DIR/packages/model-catalog.toml" "$CONFIG_DIR/model-catalog.toml"
+        ok "$CONFIG_DIR/model-catalog.toml refreshed from bundled catalog (unmodified default)"
+        ;;
+      *)
+        ok "$CONFIG_DIR/model-catalog.toml already present (customized) — left untouched"
+        ;;
+    esac
+  fi
 else
   cp "$SCRIPT_DIR/packages/model-catalog.toml" "$CONFIG_DIR/model-catalog.toml"
   ok "$CONFIG_DIR/model-catalog.toml installed from bundled catalog"

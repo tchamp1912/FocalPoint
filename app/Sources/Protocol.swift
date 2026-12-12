@@ -474,6 +474,7 @@ struct SessionInfo: Identifiable, Equatable {
 /// still shows *something*.
 func shortModelLabel(_ raw: String) -> String {
     let lower = raw.lowercased()
+    if lower.contains("fable") { return "Fable" }
     if lower.contains("opus") { return "Opus" }
     if lower.contains("sonnet") { return "Sonnet" }
     if lower.contains("haiku") { return "Haiku" }

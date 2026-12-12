@@ -5,7 +5,7 @@ description = "Low-complexity bounded repository mapping and evidence collection
 
 [provider]
 prefer = ["claude"]
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 requires = ["channels"]
 
 [persona]

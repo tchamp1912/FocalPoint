@@ -166,183 +166,183 @@ provider = "cursor"
 provider = "codex"
 complexity = "focused"
 agent_type = "workflow-orchestrator"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "substantial"
 agent_type = "workflow-orchestrator"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "workflow-orchestrator"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 # Claude roles
 [[selection]]
 provider = "claude"
 complexity = "focused"
 agent_type = "codebase-scout"
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "substantial"
 agent_type = "codebase-scout"
-model = "claude-sonnet-5"
+model = "claude-sonnet-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "codebase-scout"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "focused"
 agent_type = "planner"
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "substantial"
 agent_type = "planner"
-model = "claude-sonnet-5"
+model = "claude-sonnet-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "planner"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "focused"
 agent_type = "threat-modeler"
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "substantial"
 agent_type = "threat-modeler"
-model = "claude-sonnet-5"
+model = "claude-sonnet-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "threat-modeler"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "focused"
 agent_type = "synthesizer"
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "substantial"
 agent_type = "synthesizer"
-model = "claude-sonnet-5"
+model = "claude-sonnet-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "synthesizer"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "focused"
 agent_type = "implementer"
-model = "claude-haiku-4-5"
+model = "claude-haiku-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "substantial"
 agent_type = "implementer"
-model = "claude-sonnet-5"
+model = "claude-sonnet-5-5"
 
 [[selection]]
 provider = "claude"
 complexity = "complex"
 agent_type = "implementer"
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 
 # Codex roles
 [[selection]]
 provider = "codex"
 complexity = "focused"
 agent_type = "implementer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "substantial"
 agent_type = "implementer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "complex"
 agent_type = "implementer"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 [[selection]]
 provider = "codex"
 complexity = "focused"
 agent_type = "correctness-reviewer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "substantial"
 agent_type = "correctness-reviewer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "complex"
 agent_type = "correctness-reviewer"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 [[selection]]
 provider = "codex"
 complexity = "focused"
 agent_type = "perf-reviewer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "substantial"
 agent_type = "perf-reviewer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "complex"
 agent_type = "perf-reviewer"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 [[selection]]
 provider = "codex"
 complexity = "focused"
 agent_type = "security-reviewer"
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 
 [[selection]]
 provider = "codex"
 complexity = "substantial"
 agent_type = "security-reviewer"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 [[selection]]
 provider = "codex"
 complexity = "complex"
 agent_type = "security-reviewer"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 
 # Cursor roles
 [[selection]]
@@ -366,11 +366,27 @@ model = "composer-2.5"
 # Additional explicit launcher choices; these do not change task recommendations.
 [[model]]
 provider = "codex"
-model = "gpt-6-astra"
+model = "gpt-6.2-astra"
+
+[[model]]
+provider = "codex"
+model = "gpt-6.3-astra"
 
 [[model]]
 provider = "claude"
-model = "claude-fable-5-1"
+model = "claude-fable-5-2"
+
+[[model]]
+provider = "cursor"
+model = "composer-2.5-fast"
+
+[[model]]
+provider = "cursor"
+model = "grok-4.7-high"
+
+[[model]]
+provider = "cursor"
+model = "grok-4.7-xhigh"
 
 # Gemini CLI: stable task recommendations; previews remain explicit choices.
 
@@ -561,3 +577,11 @@ model = "gemini-3-flash-preview"
 [[model]]
 provider = "gemini"
 model = "gemini-3.1-pro-preview"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.5-flash"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.8-flash"

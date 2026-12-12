@@ -5,7 +5,7 @@ description = "High-complexity threat-boundary analysis before specialized revie
 
 [provider]
 prefer = ["claude"]
-model = "claude-opus-5"
+model = "claude-opus-5-5"
 requires = ["channels"]
 
 [persona]

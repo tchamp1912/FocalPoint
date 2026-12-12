@@ -148,12 +148,12 @@ enum ManagedQuickLaunchRules {
         guard let provider = draft.provider else { return suggested }
         let model: String
         switch provider {
-        case .codex: model = suggested.complexity == .complex ? "gpt-5.6-sol" : "gpt-5.6-terra"
+        case .codex: model = suggested.complexity == .complex ? "gpt-6.2-sol" : "gpt-6.1-terra"
         case .claude:
             switch suggested.complexity {
-            case .simple: model = "claude-haiku-4-5"
-            case .complex: model = "claude-opus-5"
-            case .standard, .infer: model = "claude-sonnet-5"
+            case .simple: model = "claude-haiku-5-5"
+            case .complex: model = "claude-opus-5-5"
+            case .standard, .infer: model = "claude-sonnet-5-5"
             }
         case .cursor: model = "composer-2.5"
         case .gemini: model = suggested.complexity == .complex ? "gemini-2.5-pro" : "gemini-2.5-flash"
@@ -165,10 +165,10 @@ enum ManagedQuickLaunchRules {
 
     static func suggestedModels(for provider: ManagedQuickLaunchProvider) -> [String] {
         switch provider {
-        case .codex: return ["gpt-5.6-terra", "gpt-5.6-sol"]
-        case .claude: return ["claude-haiku-4-5", "claude-sonnet-5", "claude-opus-5"]
-        case .cursor: return ["composer-2.5"]
-        case .gemini: return ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-flash-preview", "gemini-3.1-pro-preview"]
+        case .codex: return ["gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"]
+        case .claude: return ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"]
+        case .cursor: return ["composer-2.5", "composer-2.5-fast", "grok-4.7-high", "grok-4.7-xhigh"]
+        case .gemini: return ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3-flash-preview", "gemini-3.1-pro-preview", "gemini-3.5-flash", "gemini-3.8-flash"]
         }
     }
 
@@ -192,9 +192,9 @@ enum ManagedQuickLaunchRules {
             }
             let model: String
             switch complexity {
-            case .simple: model = "claude-haiku-4-5"
-            case .standard, .infer: model = "claude-sonnet-5"
-            case .complex: model = "claude-opus-5"
+            case .simple: model = "claude-haiku-5-5"
+            case .standard, .infer: model = "claude-sonnet-5-5"
+            case .complex: model = "claude-opus-5-5"
             }
             return .init(complexity: complexity, agentType: agentType, provider: .claude,
                          model: model,
@@ -206,7 +206,7 @@ enum ManagedQuickLaunchRules {
             case .correctnessReview: agentType = "correctness-reviewer"
             default: agentType = "implementer"
             }
-            let model = complexity == .complex ? "gpt-5.6-sol" : "gpt-5.6-terra"
+            let model = complexity == .complex ? "gpt-6.2-sol" : "gpt-6.1-terra"
             return .init(complexity: complexity, agentType: agentType, provider: .codex,
                          model: model,
                          rationale: complexity == .complex
@@ -248,9 +248,9 @@ enum ManagedQuickLaunchRules {
             }
         }
         let model = draft.model.trimmingCharacters(in: .whitespacesAndNewlines)
-        if (draft.provider == .claude && draft.customLauncher == nil && (model.hasPrefix("gpt-") || model.hasPrefix("composer-") || model.hasPrefix("gemini-")))
-            || (draft.provider == .codex && (model.hasPrefix("claude-") || model.hasPrefix("composer-") || model.hasPrefix("gemini-")))
-            || (draft.provider == .gemini && (model.hasPrefix("claude-") || model.hasPrefix("gpt-") || model.hasPrefix("composer-"))) {
+        if (draft.provider == .claude && draft.customLauncher == nil && (model.hasPrefix("gpt-") || model.hasPrefix("composer-") || model.hasPrefix("grok-") || model.hasPrefix("gemini-")))
+            || (draft.provider == .codex && (model.hasPrefix("claude-") || model.hasPrefix("composer-") || model.hasPrefix("grok-") || model.hasPrefix("gemini-")))
+            || (draft.provider == .gemini && (model.hasPrefix("claude-") || model.hasPrefix("gpt-") || model.hasPrefix("composer-") || model.hasPrefix("grok-"))) {
             issues.append(.init(field: .model, message: "This model belongs to another provider. Choose a model for the selected provider."))
         } else if !matches(model, pattern: #"[A-Za-z0-9][A-Za-z0-9._/@:-]{0,127}"#)
             || forbiddenModel(model) {
